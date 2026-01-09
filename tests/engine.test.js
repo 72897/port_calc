@@ -33,3 +33,16 @@ test("ans", () => assert.strictEqual(evaluate("ans*2", { ans: 21 }), 42));
 for (const bad of ["1/0", "2+", "sqrt(-1)", "foo(2)", "1..2.", "2)", "(-1)!", "tan(90)", "", "constructor"]) {
   test(`rejects ${JSON.stringify(bad)}`, () => assert.throws(() => evaluate(bad)));
 }
+
+test("rounding, hyperbolic and cube root functions", () => {
+  assert.strictEqual(evaluate("cbrt(27)"), 3);
+  assert.strictEqual(evaluate("floor(2.7)+ceil(2.1)"), 5);
+  assert.strictEqual(evaluate("round(2.5)"), 3);
+  assert.strictEqual(evaluate("sinh(0)+cosh(0)+tanh(0)"), 1);
+  assert.strictEqual(evaluate("exp(0)"), 1);
+});
+
+test("variables can be used like constants", () => {
+  assert.strictEqual(evaluate("2x+1", { variables: { x: 4 } }), 9);
+  assert.throws(() => evaluate("2x+1"), /Unknown name "x"/);
+});

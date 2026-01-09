@@ -28,6 +28,14 @@
       log: Math.log10,
       sqrt: Math.sqrt,
       abs: Math.abs,
+      cbrt: Math.cbrt,
+      exp: Math.exp,
+      round: Math.round,
+      floor: Math.floor,
+      ceil: Math.ceil,
+      sinh: Math.sinh,
+      cosh: Math.cosh,
+      tanh: Math.tanh,
     };
   }
 
@@ -46,10 +54,10 @@
     return tokens;
   }
 
-  function evaluate(text, { degrees = true, ans = 0 } = {}) {
+  function evaluate(text, { degrees = true, ans = 0, variables = {} } = {}) {
     const tokens = tokenize(text);
     const functions = functionsFor(degrees);
-    const names = { ...CONSTANTS, ans };
+    const names = { ...CONSTANTS, ans, ...variables };
     let pos = 0;
 
     const isOp = (value) => tokens[pos]?.type === "op" && tokens[pos].value === value;
