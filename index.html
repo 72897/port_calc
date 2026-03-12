@@ -31,8 +31,24 @@
         </header>
         <ol id="historyList"></ol>
       </aside>
+      <section class="tool" aria-label="Unit converter">
+        <h2>Convert units</h2>
+        <div class="row">
+          <select id="unitGroup" aria-label="Kind of unit"></select>
+          <button id="unitAns" type="button">Use last answer</button>
+        </div>
+        <div class="row">
+          <input id="unitValue" type="number" step="any" value="1" aria-label="Value" />
+          <select id="unitFrom" aria-label="From"></select>
+          <button id="unitSwap" type="button" aria-label="Swap units">⇄</button>
+          <select id="unitTo" aria-label="To"></select>
+        </div>
+        <output id="unitResult"></output>
+      </section>
     </main>
     <script src="./engine.js"></script>
+    <script src="./units.js"></script>
     <script src="./script.js"></script>
+    <script src="./converter.js"></script>
   </body>
 </html>

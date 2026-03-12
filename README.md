@@ -19,6 +19,7 @@ Simple web calculators work one step at a time. As soon as a sum has brackets or
 - sin, cos, tan and their inverses, ln, log, square root, π and e, in degrees or radians
 - History of earlier sums that can be used again
 - Memory keys and keyboard input
+- Unit converter for length, weight, volume, speed, data and temperature
 - Clear messages for impossible sums, such as dividing by zero
 
 ## Built with

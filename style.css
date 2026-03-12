@@ -155,3 +155,55 @@ input::placeholder {
 .history strong {
   color: var(--accent);
 }
+
+.tool {
+  flex: 1 1 100%;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.tool h2 {
+  font-size: 18px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.row button {
+  padding: 10px 14px;
+  font-size: 14px;
+}
+
+.row input,
+select {
+  flex: 1 1 110px;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+  text-align: left;
+}
+
+option {
+  color: #1c222b;
+}
+
+.tool output {
+  display: block;
+  margin-top: 12px;
+  color: var(--accent);
+  font-weight: 700;
+}
