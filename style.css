@@ -207,3 +207,27 @@ option {
   color: var(--accent);
   font-weight: 700;
 }
+
+#graph {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.axis {
+  stroke: var(--line);
+}
+
+.curve {
+  fill: none;
+  stroke: orange;
+  stroke-width: 2.5;
+}
+
+#graphNote {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}

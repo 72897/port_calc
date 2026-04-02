@@ -45,10 +45,23 @@
         </div>
         <output id="unitResult"></output>
       </section>
+      <section class="tool" aria-label="Graph">
+        <h2>Draw a graph</h2>
+        <form id="graphForm" class="row">
+          <input id="graphText" value="sin(x)" autocomplete="off" spellcheck="false" aria-label="Expression in x" />
+          <input id="graphFrom" type="number" step="any" value="-10" aria-label="Start of x" />
+          <input id="graphTo" type="number" step="any" value="10" aria-label="End of x" />
+          <button>Draw</button>
+        </form>
+        <svg id="graph" viewBox="0 0 600 300" role="img" aria-label="Graph of the expression"></svg>
+        <output id="graphNote"></output>
+      </section>
     </main>
     <script src="./engine.js"></script>
     <script src="./units.js"></script>
+    <script src="./graph.js"></script>
     <script src="./script.js"></script>
     <script src="./converter.js"></script>
+    <script src="./plot.js"></script>
   </body>
 </html>
