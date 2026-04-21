@@ -168,6 +168,17 @@ $("clearHistory").addEventListener("click", () => {
   store.set("history", []);
   renderHistory();
 });
+$("copy").addEventListener("click", async () => {
+  let text = String(state.ans);
+  try {
+    if (input.value.trim()) text = String(calculate());
+    await navigator.clipboard.writeText(text);
+    $("copy").textContent = "Copied";
+  } catch {
+    $("copy").textContent = "Not copied";
+  }
+  setTimeout(() => ($("copy").textContent = "Copy"), 1500);
+});
 
 applySettings();
 saveMemory();
