@@ -1,73 +1,175 @@
-const input = document.getElementById("inputbox");
-const buttons = document.querySelectorAll("button");
+const $ = (id) => document.getElementById(id);
+const input = $("inputbox");
+const preview = $("preview");
 
-// Evaluates + - * / and % (percent) with normal operator precedence.
-function calculate(expression) {
-  const tokens = expression.match(/\d+\.?\d*|\.\d+|[+\-*/%]|\S/g) || [];
-  let pos = 0;
+// [label, action or text to insert, css class]
+const KEYS = [
+  ["sin", "sin("], ["cos", "cos("], ["tan", "tan("], ["ln", "ln("], ["log", "log("],
+  ["asin", "asin("], ["acos", "acos("], ["atan", "atan("], ["√", "√("], ["|x|", "abs("],
+  ["π", "π"], ["e", "e"], ["^", "^"], ["x!", "!"], ["Ans", "ans"],
+  ["MC", "memoryClear"], ["MR", "memoryRecall"], ["M+", "memoryAdd"], ["M-", "memorySubtract"], ["DEL", "delete", "operator"],
+  ["7", "7", "digit"], ["8", "8", "digit"], ["9", "9", "digit"], ["(", "("], [")", ")"],
+  ["4", "4", "digit"], ["5", "5", "digit"], ["6", "6", "digit"], ["×", "×", "operator"], ["÷", "÷", "operator"],
+  ["1", "1", "digit"], ["2", "2", "digit"], ["3", "3", "digit"], ["+", "+", "operator"], ["−", "−", "operator"],
+  ["0", "0", "digit"], [".", ".", "digit"], ["%", "%", "operator"], ["AC", "clear", "operator"], ["=", "equals", "equalbtn"],
+];
 
-  function factor() {
-    const token = tokens[pos++];
-    if (token === "-") return -factor();
-    if (token === "+") return factor();
-    if (token === undefined || !/^(\d+\.?\d*|\.\d+)$/.test(token)) {
-      throw new Error("Invalid expression");
+const store = {
+  get(key, fallback) {
+    try {
+      return JSON.parse(localStorage.getItem(`calc.${key}`)) ?? fallback;
+    } catch {
+      return fallback;
     }
-    let value = Number(token);
-    while (tokens[pos] === "%") {
-      value /= 100;
-      pos++;
-    }
-    return value;
-  }
+  },
+  set: (key, value) => localStorage.setItem(`calc.${key}`, JSON.stringify(value)),
+};
 
-  function term() {
-    let value = factor();
-    while (tokens[pos] === "*" || tokens[pos] === "/") {
-      const operator = tokens[pos++];
-      const next = factor();
-      value = operator === "*" ? value * next : value / next;
-    }
-    return value;
-  }
+const state = {
+  degrees: store.get("degrees", true),
+  light: store.get("light", false),
+  memory: store.get("memory", 0),
+  history: store.get("history", []),
+};
+state.ans = state.history[0]?.result ?? 0;
 
-  let result = term();
-  while (tokens[pos] === "+" || tokens[pos] === "-") {
-    const operator = tokens[pos++];
-    const next = term();
-    result = operator === "+" ? result + next : result - next;
-  }
-  if (pos !== tokens.length || !Number.isFinite(result)) {
-    throw new Error("Invalid expression");
-  }
-  // Hide floating point noise such as 0.1 + 0.2 = 0.30000000000000004
-  return Number(result.toPrecision(12));
+const calculate = () => CalcEngine.evaluate(input.value, { degrees: state.degrees, ans: state.ans });
+
+function insert(text) {
+  const start = input.selectionStart ?? input.value.length;
+  input.setRangeText(text, start, input.selectionEnd ?? start, "end");
+  refresh();
 }
 
-function showResult() {
-  if (input.value.trim() === "") return;
+function refresh() {
+  preview.classList.remove("error");
+  preview.textContent = "";
+  if (!input.value.trim()) return;
   try {
-    input.value = String(calculate(input.value));
+    preview.textContent = `= ${calculate()}`;
   } catch {
-    input.value = "Error";
+    // Half-typed expressions are normal; errors are only shown after "="
   }
 }
 
-buttons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const key = button.textContent.trim();
-    if (key === "=") {
-      showResult();
-    } else if (key === "AC") {
-      input.value = "";
-    } else if (key === "DEL") {
-      input.value = input.value === "Error" ? "" : input.value.slice(0, -1);
-    } else {
-      input.value = (input.value === "Error" ? "" : input.value) + key;
-    }
-  });
+function equals() {
+  if (!input.value.trim()) return;
+  try {
+    const result = calculate();
+    state.history = [{ expression: input.value, result }, ...state.history].slice(0, 50);
+    state.ans = result;
+    store.set("history", state.history);
+    input.value = String(result);
+    preview.textContent = "";
+    renderHistory();
+  } catch (error) {
+    preview.textContent = error.message;
+    preview.classList.add("error");
+  }
+}
+
+function changeMemory(sign) {
+  try {
+    state.memory += sign * calculate();
+    saveMemory();
+  } catch (error) {
+    preview.textContent = error.message;
+    preview.classList.add("error");
+  }
+}
+
+function saveMemory() {
+  store.set("memory", state.memory);
+  $("memoryFlag").hidden = state.memory === 0;
+  $("memoryFlag").title = `Memory: ${state.memory}`;
+}
+
+const actions = {
+  equals,
+  clear() {
+    input.value = "";
+    refresh();
+  },
+  delete() {
+    const end = input.selectionEnd;
+    const start = input.selectionStart === end ? Math.max(0, end - 1) : input.selectionStart;
+    input.setRangeText("", start, end, "end");
+    refresh();
+  },
+  memoryClear() {
+    state.memory = 0;
+    saveMemory();
+  },
+  memoryRecall: () => insert(String(state.memory)),
+  memoryAdd: () => changeMemory(1),
+  memorySubtract: () => changeMemory(-1),
+};
+
+function renderHistory() {
+  $("historyList").replaceChildren(
+    ...state.history.map((entry) => {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.title = "Use this expression again";
+      button.append(entry.expression, document.createElement("br"));
+      const strong = document.createElement("strong");
+      strong.textContent = `= ${entry.result}`;
+      button.append(strong);
+      button.addEventListener("click", () => {
+        input.value = entry.expression;
+        input.focus();
+        refresh();
+      });
+      item.append(button);
+      return item;
+    })
+  );
+  if (!state.history.length) $("historyList").textContent = "No calculations yet.";
+}
+
+function applySettings() {
+  $("angle").textContent = state.degrees ? "DEG" : "RAD";
+  $("theme").textContent = state.light ? "Dark" : "Light";
+  document.body.classList.toggle("light", state.light);
+}
+
+for (const [label, action, className = "function"] of KEYS) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
+  button.className = className;
+  // Keep the caret where the user left it in the expression
+  button.addEventListener("mousedown", (event) => event.preventDefault());
+  button.addEventListener("click", () => (actions[action] ? actions[action]() : insert(action)));
+  $("keys").append(button);
+}
+
+input.addEventListener("input", refresh);
+input.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" || event.key === "=") {
+    event.preventDefault();
+    equals();
+  } else if (event.key === "Escape") actions.clear();
+});
+$("angle").addEventListener("click", () => {
+  state.degrees = !state.degrees;
+  store.set("degrees", state.degrees);
+  applySettings();
+  refresh();
+});
+$("theme").addEventListener("click", () => {
+  state.light = !state.light;
+  store.set("light", state.light);
+  applySettings();
+});
+$("clearHistory").addEventListener("click", () => {
+  state.history = [];
+  store.set("history", []);
+  renderHistory();
 });
 
-input.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") showResult();
-});
+applySettings();
+saveMemory();
+renderHistory();
+input.focus();

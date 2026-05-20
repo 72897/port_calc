@@ -10,42 +10,29 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./style.css" />
-    <title>Calculator - By Kunal</title>
+    <title>Scientific Calculator - By Kunal</title>
   </head>
   <body>
-    <div class="calculator">
-      <input type="text" placeholder="0" id="inputbox" />
-      <div>
-        <button class="operator">AC</button>
-        <button class="operator">%</button>
-        <button class="operator">DEL</button>
-        <button class="operator">/</button>
-      </div>
-      <div>
-        <button>7</button>
-        <button>8</button>
-        <button>9</button>
-        <button class="operator">*</button>
-      </div>
-      <div>
-        <button>4</button>
-        <button>5</button>
-        <button>6</button>
-        <button class="operator">-</button>
-      </div>
-      <div>
-        <button>1</button>
-        <button>2</button>
-        <button>3</button>
-        <button class="operator">+</button>
-      </div>
-      <div>
-        <button>00</button>
-        <button>0</button>
-        <button>.</button>
-        <button class="equalbtn">=</button>
-      </div>
-    </div>
+    <main>
+      <section class="calculator" aria-label="Calculator">
+        <div class="toolbar">
+          <button id="angle" type="button" title="Switch angle unit">DEG</button>
+          <button id="theme" type="button">Light</button>
+          <span id="memoryFlag" hidden>M</span>
+        </div>
+        <input type="text" placeholder="0" id="inputbox" autocomplete="off" spellcheck="false" aria-label="Expression" />
+        <output id="preview" for="inputbox"></output>
+        <div id="keys" class="keys"></div>
+      </section>
+      <aside class="history" aria-label="History">
+        <header>
+          <h2>History</h2>
+          <button id="clearHistory" type="button">Clear</button>
+        </header>
+        <ol id="historyList"></ol>
+      </aside>
+    </main>
+    <script src="./engine.js"></script>
     <script src="./script.js"></script>
   </body>
 </html>
