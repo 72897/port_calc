@@ -1,24 +1,44 @@
-Calculator Project
-This is a simple calculator web application built using HTML, CSS, and JavaScript. It provides basic arithmetic operations such as addition, subtraction, multiplication, and division.
+# Scientific calculator
 
-Features
-Responsive design: The calculator is designed to work on various screen sizes, from desktops to mobile devices.
-Basic arithmetic operations: Addition, subtraction, multiplication, and division.
-Clear button: Allows the user to clear the current input.
-Equal button: Calculates the result of the expression entered by the user.
-Technologies Used
-HTML: Provides the structure of the calculator interface.
-CSS: Styles the calculator interface for a visually pleasing experience.
-JavaScript: Implements the logic for handling user input and performing calculations.
-Usage
-Clone the repository to your local machine:
+A calculator that shows the whole expression, keeps a history and does scientific functions, in plain HTML, CSS and JavaScript.
 
-bash
-Copy code
+## The problem it solves
+
+Simple web calculators work one step at a time. As soon as a sum has brackets or mixed operators, people have to split it up, write down the parts and hope the order of operations is right.
+
+**What users run into**
+
+- `2 + 3 * 4` gives a different answer on different calculators
+- One wrong key means typing everything again
+- Earlier results are gone when they are needed again
+- Most demo calculators run the input with `eval()`, which executes whatever is typed
+
+## Features
+
+- Follows the order of operations, with brackets, powers, percent and factorial
+- sin, cos, tan and their inverses, ln, log, square root, π and e, in degrees or radians
+- History of earlier sums that can be used again
+- Memory keys and keyboard input
+- Clear messages for impossible sums, such as dividing by zero
+
+## Built with
+
+- HTML, CSS and JavaScript, no libraries
+- A small parser in `engine.js` that never uses `eval()`
+- Node's own test runner
+
+## Run it locally
+
+```bash
 git clone https://github.com/72897/port_calc.git
-Open the index.html file in your web browser.
+cd port_calc
+npx serve .
+```
 
-Use the buttons to input numbers and perform arithmetic operations.
+Then open the address it prints. There is nothing to install or build.
 
-Author
-Kunal Singh
+Tests: `node --test`
+
+## Author
+
+Kunal Singh, [github.com/72897](https://github.com/72897)
