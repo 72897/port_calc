@@ -163,6 +163,15 @@ $("theme").addEventListener("click", () => {
   store.set("light", state.light);
   applySettings();
 });
+$("saveHistory").addEventListener("click", () => {
+  // The apostrophe stops spreadsheets from running an expression such as -2+3 as a formula
+  const rows = state.history.map(({ expression, result }) => `"'${expression.replaceAll('"', '""')}",${result}`);
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob(["\ufeffExpression,Result\n", rows.join("\n")], { type: "text/csv" }));
+  link.download = "calculations.csv";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+});
 $("clearHistory").addEventListener("click", () => {
   state.history = [];
   store.set("history", []);

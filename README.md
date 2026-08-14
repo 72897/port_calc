@@ -18,6 +18,7 @@ Simple web calculators work one step at a time. As soon as a sum has brackets or
 - Follows the order of operations, with brackets, powers, percent and factorial
 - sin, cos, tan and their inverses, ln, log, square root, π and e, in degrees or radians
 - History of earlier sums that can be used again
+- Results can be copied, and the history can be saved as a CSV file
 - Memory keys and keyboard input
 - Graphs of functions, such as `sin(x)` or `x^2 - 3`
 - Unit converter for length, weight, volume, speed, data and temperature
