@@ -30,15 +30,11 @@ Simple web calculators work one step at a time. As soon as a sum has brackets or
 - A small parser in `engine.js` that never uses `eval()`
 - Node's own test runner
 
-## Run it locally
+## How to run it
 
-```bash
-git clone https://github.com/72897/port_calc.git
-cd port_calc
-npx serve .
-```
+1. On this page, click the green **Code** button, then **Download ZIP**. Extract the ZIP file.
 
-Then open the address it prints. There is nothing to install or build.
+2. Open the extracted folder and double-click `index.html`. It opens in your browser. Nothing has to be installed.
 
 Tests: `node --test`
 
